@@ -2,13 +2,15 @@
 
 import { connectDB } from "@/lib/mongodb";
 import User from "@/models/User";
+
 import bcrypt from "bcryptjs";
-import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
+import { cookies } from "next/headers";
 
 export async function signupUser(formData) {
   try {
     await connectDB();
+
     const name = formData.get("name");
     const email = formData.get("email");
     const password = formData.get("password");
@@ -40,7 +42,8 @@ export async function signupUser(formData) {
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
-    const user = await User.create({
+
+    await User.create({
       name,
       email,
       password: hashedPassword,
@@ -50,10 +53,10 @@ export async function signupUser(formData) {
     return {
       success: true,
       message: "Account created successfully",
-      userId: user._id.toString(),
     };
   } catch (error) {
     console.log("SIGNUP ERROR:", error);
+
     return {
       success: false,
       message: "Something went wrong",
@@ -68,6 +71,13 @@ export async function loginUser(formData) {
     const email = formData.get("email");
     const password = formData.get("password");
 
+    if (!email || !password) {
+      return {
+        success: false,
+        message: "Email and password required",
+      };
+    }
+
     const user = await User.findOne({
       email,
     });
@@ -79,9 +89,9 @@ export async function loginUser(formData) {
       };
     }
 
-    const isPasswordValid = await bcrypt.compare(password, user.password);
+    const passwordMatch = await bcrypt.compare(password, user.password);
 
-    if (!isPasswordValid) {
+    if (!passwordMatch) {
       return {
         success: false,
         message: "Invalid email or password",
@@ -100,8 +110,6 @@ export async function loginUser(formData) {
         expiresIn: "7d",
       },
     );
-
-    // IMPORTANT FOR NEXT 15/16
 
     const cookieStore = await cookies();
 
@@ -130,7 +138,7 @@ export async function loginUser(formData) {
     return {
       success: false,
 
-      message: error.message,
+      message: "Something went wrong",
     };
   }
 }
