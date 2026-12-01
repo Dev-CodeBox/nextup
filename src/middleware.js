@@ -1,34 +1,60 @@
 import { NextResponse } from "next/server";
-import jwt from "jsonwebtoken";
+import { jwtVerify } from "jose";
 
-export function middleware(request) {
+const secret = new TextEncoder().encode(process.env.JWT_SECRET);
+
+async function verifyToken(token) {
+  try {
+    const { payload } = await jwtVerify(token, secret);
+
+    return payload;
+  } catch (error) {
+    return null;
+  }
+}
+
+export async function middleware(request) {
   const token = request.cookies.get("token")?.value;
 
-  const { pathname } = request.nextUrl;
+  const pathname = request.nextUrl.pathname;
 
-  // Public routes
-  if (pathname === "/auth" || pathname === "/") {
+  if (pathname === "/auth") {
+    if (!token) {
+      return NextResponse.next();
+    }
+
+    const user = await verifyToken(token);
+
+    if (user) {
+      console.log("VALID USER -> DASHBOARD");
+
+      return NextResponse.redirect(new URL("/dashboard", request.url));
+    }
+
     return NextResponse.next();
   }
 
-  // Protected routes
   if (pathname.startsWith("/dashboard")) {
     if (!token) {
       return NextResponse.redirect(new URL("/auth", request.url));
     }
 
-    try {
-      jwt.verify(token, process.env.JWT_SECRET);
+    const user = await verifyToken(token);
 
-      return NextResponse.next();
-    } catch {
-      return NextResponse.redirect(new URL("/auth", request.url));
+    if (!user) {
+      const response = NextResponse.redirect(new URL("/auth", request.url));
+
+      response.cookies.delete("token");
+
+      return response;
     }
+
+    return NextResponse.next();
   }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*"],
+  matcher: ["/auth", "/dashboard/:path*"],
 };
