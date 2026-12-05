@@ -2,7 +2,7 @@ import groq from "./groq";
 
 export async function analyzeResume(resumeText, domain) {
   const completion = await groq.chat.completions.create({
-    model: "llama-3.3-70b-versatile",
+    model: "openai/gpt-oss-120b",
 
     temperature: 0.2,
 
@@ -13,32 +13,42 @@ export async function analyzeResume(resumeText, domain) {
     messages: [
       {
         role: "system",
+
         content: `
-            You are an ATS Resume Analyzer.
+          You are an expert ATS resume reviewer.
 
-            Return only JSON.
+          Analyze resume for the given interested domain.
 
-            {
-            "atsScore":0,
-            "skills":[...],
-            "missingSkills":[...],
-            "summary":""
-            }
-            `,
-      },
+          Only suggest missing skills that are genuinely important
+          for improving employability in that domain.
 
-      {
-        role: "user",
-        content: `
-            Interested Domain:
-            ${domain}
+          Do not suggest unrelated technologies.
 
-            Resume:
-            ${resumeText}
-            `,
+          For example:
+          A MERN developer does not need Angular/Vue unless required.
+
+          Return ONLY JSON.
+
+          Format:
+
+          {
+          "atsScore":0,
+          "skills":[],
+          "missingSkills":[],
+          "summary":""
+          }
+
+          Interested Domain:
+          ${domain}
+
+          Resume:
+          ${resumeText}
+        `,
       },
     ],
   });
 
-  return JSON.parse(completion.choices[0].message.content);
+  const result = completion.choices[0].message.content;
+
+  return JSON.parse(result);
 }
