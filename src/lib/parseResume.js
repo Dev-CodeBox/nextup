@@ -1,11 +1,25 @@
-import { extractText } from "unpdf";
+import { extractText, getDocumentProxy } from "unpdf";
 
 export async function parseResumeFromUrl(url) {
-  const res = await fetch(url);
+  try {
+    const response = await fetch(url);
 
-  const buffer = Buffer.from(await res.arrayBuffer());
+    if (!response.ok) {
+      throw new Error("Unable to download resume");
+    }
 
-  const { text } = await extractText(buffer);
+    const arrayBuffer = await response.arrayBuffer();
 
-  return text;
+    const uint8Array = new Uint8Array(arrayBuffer);
+
+    const pdf = await getDocumentProxy(uint8Array);
+
+    const { text } = await extractText(pdf, {
+      mergePages: true,
+    });
+
+    return text;
+  } catch (error) {
+    throw error;
+  }
 }
