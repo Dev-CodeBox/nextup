@@ -4,9 +4,14 @@ import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
 
 import { connectDB } from "@/lib/mongodb";
+
 import Profile from "@/models/Profile";
 import User from "@/models/User";
+import Analysis from "@/models/Analysis";
+
 import { uploadResume } from "@/lib/uploadResume";
+import { parseResumeFromUrl } from "@/lib/parseResume";
+import { analyzeResume } from "@/lib/analyzeResume";
 
 export async function createProfile(formData) {
   try {
@@ -67,44 +72,91 @@ export async function createProfile(formData) {
       };
     }
 
+    // upload resume
+
     const uploadedResume = await uploadResume(resume);
 
-    const existingProfile = await Profile.findOne({
-      user: userId,
-    });
+    // save profile
 
-    if (existingProfile) {
-      existingProfile.city = city;
+    const profile = await Profile.findOneAndUpdate(
+      {
+        user: userId,
+      },
+      {
+        user: userId,
 
-      existingProfile.college = college;
+        city,
 
-      existingProfile.bio = bio;
+        college,
 
-      existingProfile.interestedDomains = [interestedDomain];
+        bio,
 
-      existingProfile.resumeUrl = uploadedResume.secure_url;
+        interestedDomains: [interestedDomain],
 
-      await existingProfile.save();
+        resumeUrl: uploadedResume.secure_url,
+      },
+      {
+        upsert: true,
+        returnDocument: "after",
+      },
+    );
 
-      return {
-        success: true,
-        message: "Profile updated successfully",
+    console.log("PROFILE SAVED:", profile._id);
+
+    // =====================
+    // RESUME ANALYSIS
+    // =====================
+
+    let resumeText = "";
+
+    try {
+      resumeText = await parseResumeFromUrl(profile.resumeUrl);
+
+      console.log("RESUME TEXT LENGTH:", resumeText.length);
+
+      const aiResult = await analyzeResume(resumeText, interestedDomain);
+
+      console.log("AI RESULT:", aiResult);
+
+      const analysisData = {
+        user: userId,
+
+        resumeText,
+
+        atsScore: aiResult.atsScore || 0,
+
+        summary: aiResult.summary || "",
+
+        extractedSkills: aiResult.skills || [],
+
+        missingSkills: aiResult.missingSkills || [],
+
+        aiProvider: "groq",
+
+        lastAnalyzedAt: new Date(),
       };
+
+      const analysis = await Analysis.findOneAndUpdate(
+        {
+          user: userId,
+        },
+
+        analysisData,
+
+        {
+          upsert: true,
+          returnDocument: "after",
+        },
+      );
+
+      console.log("ANALYSIS SAVED:", analysis._id);
+    } catch (error) {
+      console.log("ANALYSIS FAILED:", error.message);
+
+      // profile save hua hai,
+      // but analysis fail hua
+      // return error mat karo
     }
-
-    await Profile.create({
-      user: userId,
-
-      city,
-
-      college,
-
-      bio,
-
-      interestedDomains: [interestedDomain],
-
-      resumeUrl: uploadedResume.secure_url,
-    });
 
     await User.findByIdAndUpdate(userId, {
       isProfileComplete: true,
@@ -112,12 +164,16 @@ export async function createProfile(formData) {
 
     return {
       success: true,
+
       message: "Profile created successfully",
     };
   } catch (error) {
+    console.log("CREATE PROFILE ERROR:", error);
+
     return {
       success: false,
-      message: "Something went wrong",
+
+      message: error.message || "Something went wrong",
     };
   }
 }
