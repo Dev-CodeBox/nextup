@@ -673,62 +673,28 @@ gap-3
                       <img
                         src={`https://i.pravatar.cc/100?img=${person.avatar}`}
                         alt={person.name}
-                        className="
-w-11
-h-11
-rounded-full
-object-cover
-border-2
-border-white
-"
+                        className="w-11 h-11 rounded-full object-cover border-2 border-white"
                       />
                     ) : (
-                      <div
-                        className="
-w-11
-h-11
-rounded-full
-bg-gray-200
-flex
-items-center
-justify-center
-font-bold
-"
-                      >
+                      <div className="w-11 h-11 rounded-full bg-gray-200 flex items-center justify-center font-bold">
                         DR
                       </div>
                     )}
 
                     <div>
-                      <p
-                        className="
-font-semibold
-text-sm
-"
-                      >
-                        {person.name}
-                      </p>
+                      <p className="font-semibold text-sm">{person.name}</p>
 
                       <p
-                        className={`
-text-xs
-
-${index === 0 ? "text-blue-200" : "text-gray-500"}
-
-`}
+                        className={`text-xs
+                          ${index === 0 ? "text-blue-200" : "text-gray-500"}
+                          `}
                       >
                         Rank #{index + 1}
                       </p>
                     </div>
                   </div>
 
-                  <div
-                    className="
-flex
-items-center
-gap-2
-"
-                  >
+                  <div className="flex items-center gap-2">
                     {index < 3 && (
                       <Award
                         size={22}
@@ -742,12 +708,7 @@ gap-2
                       />
                     )}
 
-                    <span
-                      className="
-font-bold
-text-sm
-"
-                    >
+                    <span className="font-bold text-sm">
                       {person.atsScore}/100
                     </span>
                   </div>
@@ -755,17 +716,7 @@ text-sm
               ))}
             </div>
           </div>
-          <div
-            className="
-lg:col-span-5
-bg-[#F8FAFC]
-rounded-3xl
-shadow-md
-border
-border-gray-100
-p-5
-"
-          >
+          <div className="lg:col-span-5 bg-[#F8FAFC] rounded-3xl shadow-md border border-gray-100 p-5">
             <h2 className="text-xl font-bold text-[#103D79]">
               Skill Improvement Needed
             </h2>
@@ -777,7 +728,10 @@ p-5
             <div className="flex flex-wrap gap-3 mt-5">
               {analysis?.missingSkills?.length ? (
                 analysis.missingSkills.slice(0, 8).map((skill) => (
-                  <span key={skill} className="px-3 py-2 rounded-xl bg-red-50 text-red-600 border border-red-100 text-xs font-semibold">
+                  <span
+                    key={skill}
+                    className="px-3 py-2 rounded-xl bg-red-50 text-red-600 border border-red-100 text-xs font-semibold"
+                  >
                     {skill}
                   </span>
                 ))
