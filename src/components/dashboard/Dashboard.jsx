@@ -23,7 +23,6 @@ import {
   Tooltip,
 } from "recharts";
 
-
 export default function Dashboard({ analysis, user, leaderboard = [] }) {
   const router = useRouter();
 
@@ -767,94 +766,34 @@ border-gray-100
 p-5
 "
           >
-            <h2
-              className="
-text-xl
-font-bold
-text-[#103D79]
-"
-            >
+            <h2 className="text-xl font-bold text-[#103D79]">
               Skill Improvement Needed
             </h2>
 
-            <p
-              className="
-text-sm
-text-gray-500
-mt-1
-"
-            >
+            <p className="text-sm text-gray-500 mt-1">
               Improve these skills to increase ATS score
             </p>
 
-            <div
-              className="
-flex
-flex-wrap
-gap-3
-mt-5
-"
-            >
+            <div className="flex flex-wrap gap-3 mt-5">
               {analysis?.missingSkills?.length ? (
                 analysis.missingSkills.slice(0, 8).map((skill) => (
-                  <span
-                    key={skill}
-                    className="
-px-3
-py-2
-rounded-xl
-bg-red-50
-text-red-600
-border
-border-red-100
-text-xs
-font-semibold
-"
-                  >
+                  <span key={skill} className="px-3 py-2 rounded-xl bg-red-50 text-red-600 border border-red-100 text-xs font-semibold">
                     {skill}
                   </span>
                 ))
               ) : (
-                <span
-                  className="
-text-green-600
-text-sm
-font-semibold
-"
-                >
+                <span className="text-green-600 text-sm font-semibold">
                   Great! No major skill gaps 🎉
                 </span>
               )}
             </div>
           </div>
-          <div
-            className="
-lg:col-span-5
-bg-[#F8FAFC]
-rounded-3xl
-shadow-md
-border
-border-gray-100
-p-5
-"
-          >
-            <h2
-              className="
-text-center
-text-xl
-font-bold
-text-[#103D79]
-"
-            >
+          <div className="lg:col-span-5 bg-[#F8FAFC] rounded-3xl shadow-md border border-gray-100 p-5">
+            <h2 className="text-center text-xl font-bold text-[#103D79]">
               Competency Score
             </h2>
 
-            <div
-              className="
-h-[220px]
-mt-4
-"
-            >
+            <div className="h-[220px] mt-4">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={[
