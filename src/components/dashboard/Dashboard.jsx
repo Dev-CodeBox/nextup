@@ -60,8 +60,6 @@ export default function Dashboard({ analysis, user, leaderboard = [] }) {
     router.push("/auth");
   };
 
-  // ================= USER AVATAR ================= //
-
   const initials =
     user?.name
       ?.split(" ")
