@@ -67,8 +67,6 @@ export default function Dashboard({ analysis, user, leaderboard = [] }) {
       .join("")
       .slice(0, 2) || "DR";
 
-  // ================= AI DATA ================= //
-
   const atsScore = analysis?.atsScore || 0;
 
   const skillPalette = ["#4F46E5", "#06B6D4", "#F59E0B", "#10B981", "#EF4444"];
