@@ -102,8 +102,6 @@ export default function Dashboard({ analysis, user, leaderboard = [] }) {
     },
   ];
 
-  // ================= LEADERBOARD ================= //
-
   const performers = leaderboard.length
     ? leaderboard.sort((a, b) => b.atsScore - a.atsScore)
     : [
