@@ -124,7 +124,6 @@ flex-col
 md:flex-row
 "
     >
-      {/* ================= SIDEBAR ================= */}
 
       <aside
         className="
