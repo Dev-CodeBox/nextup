@@ -219,8 +219,6 @@ transition
         </button>
       </aside>
 
-      {/* ================= MAIN ================= */}
-
       <main
         className="
 
