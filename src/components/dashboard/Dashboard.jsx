@@ -406,8 +406,6 @@ mt-3
               </ResponsiveContainer>
             </div>
 
-            {/* SKILL LABELS */}
-
             <div
               className="
 flex
