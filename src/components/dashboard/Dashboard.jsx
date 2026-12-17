@@ -339,8 +339,6 @@ text-white/30
           />
         </section>
 
-        {/* ================= GRID ================= */}
-
         <div
           className="
 
