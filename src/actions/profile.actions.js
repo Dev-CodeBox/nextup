@@ -103,10 +103,6 @@ export async function createProfile(formData) {
 
     console.log("PROFILE SAVED:", profile._id);
 
-    // =====================
-    // RESUME ANALYSIS
-    // =====================
-
     let resumeText = "";
 
     try {
