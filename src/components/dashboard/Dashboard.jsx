@@ -117,12 +117,12 @@ export default function Dashboard({ analysis, user, leaderboard = [] }) {
   return (
     <div
       className="
-min-h-screen
-bg-[#103D79]
-flex
-flex-col
-md:flex-row
-"
+        min-h-screen
+        bg-[#103D79]
+        flex
+        flex-col
+        md:flex-row
+        "
     >
 
       <aside
