@@ -49,7 +49,7 @@ export default function ProfileForm() {
             text-[#073b83]
             mb-3"
       >
-        CREATE PROFILE!
+        CREATE PROFILE
       </h1>
 
       <div
