@@ -51,7 +51,6 @@ export default function ProfileForm() {
       >
         CREATE PROFILE!
       </h1>
-
       <div
         className="
             bg-[#073b83]
