@@ -166,7 +166,6 @@ export default function ProfileForm() {
                 "
             >
               <option value="">Interested Domain*</option>
-
               <option>Backend Developer</option>
 
               <option>AI Engineer</option>
